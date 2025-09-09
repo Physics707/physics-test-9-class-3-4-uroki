@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Тест по физике: Прямолинейное равнопеременное движение, ускорение. Скорость и перемещение при прямолинейном равноускоренном движении.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4a5568;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: block;
+            margin: 30px auto 0;
+            width: 200px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .disclaimer {
+            background: white;
+            border: 3px solid #e53e3e;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            animation: pulse 2s infinite;
+            font-weight: bold;
+            font-size: 18px;
+            color: #e53e3e;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .question {
+            font-size: 20px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            color: #2d3748;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .option:hover {
+            background-color: #f7fafc;
+        }
+
+        .option.selected {
+            background-color: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option.correct {
+            background-color: #48bb78;
+            color: white;
+            border-color: #48bb78;
+        }
+
+        .option.incorrect {
+            background-color: #e53e3e;
+            color: white;
+            border-color: #e53e3e;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: #4a5568;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #2d3748;
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #e53e3e;
+            margin: 20px 0;
+            padding: 10px;
+            background: #fff5f5;
+            border-radius: 10px;
+            border: 2px solid #fed7d7;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+
+        .result-chart {
+            width: 250px;
+            height: 250px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .chart-circle {
+            fill: none;
+            stroke-width: 20;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .chart-bg {
+            stroke: #e2e8f0;
+        }
+
+        .chart-fill {
+            stroke: #667eea;
+            stroke-linecap: round;
+            transition: stroke-dasharray 1s ease-in-out;
+        }
+
+        .chart-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 36px;
+            font-weight: bold;
+            color: #4a5568;
+        }
+
+        .result-info {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .result-info p {
+            font-size: 18px;
+            margin: 10px 0;
+            font-weight: 500;
+        }
+
+        .result-info p strong {
+            font-weight: 700;
+            color: #4a5568;
+        }
+
+        .warning-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .warning-content {
+            background: #e53e3e;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+
+        .report-btn {
+            background: #38a169;
+            margin-top: 20px;
+        }
+
+        .report-btn:hover {
+            background: #2f855a;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .disclaimer {
+                font-size: 16px;
+                padding: 20px;
+            }
+            
+            .question {
+                font-size: 18px;
+            }
+            
+            .option {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+            
+            button {
+                padding: 12px 20px;
+                width: 180px;
+            }
+            
+            .timer {
+                font-size: 20px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-overlay" id="warning-overlay">
+        <div class="warning-content">
+            ⚠️ ВНИМАНИЕ! <br><br>
+            Обнаружено переключение на другие вкладки/приложения.<br>
+            Это нарушает правила академической честности.<br>
+            При повторном нарушении тест будет завершён автоматически.
+        </div>
+    </div>
+
+    <div class="container" id="start-screen">
+        <h1>Тест по физике</h1>
+        <div class="form-group">
+            <label for="name">ФИ (Фамилия Имя):</label>
+            <input type="text" id="name" placeholder="Введите ваше ФИ">
+        </div>
+        <div class="form-group">
+            <label for="class">Класс:</label>
+            <select id="class">
+                <option value="">Выберите класс</option>
+                <option value="9 Б">9 Б</option>
+                <option value="9 Е">9 Е</option>
+                <option value="9 Ж">9 Ж</option>
+                <option value="9 З">9 З</option>
+                <option value="9 И">9 И</option>
+            </select>
+        </div>
+        <button id="start-btn">Продолжить</button>
+    </div>
+
+    <div class="container" id="disclaimer-screen" style="display: none;">
+        <h2>Внимание!</h2>
+        <div class="disclaimer">
+            Запрещено пользоваться GhatGpt, DeepSeek, Gemini и другие ИИ.<br>
+            Придерживайтесь академической честности при прохождении теста.
+        </div>
+        <button id="disclaimer-btn">Продолжить</button>
+    </div>
+
+    <div class="container" id="variant-screen" style="display: none;">
+        <h2>Выберите вариант теста</h2>
+        <div class="form-group">
+            <label for="variant">Вариант:</label>
+            <select id="variant">
+                <option value="">Выберите вариант</option>
+                <option value="1">Вариант 1</option>
+                <option value="2">Вариант 2</option>
+            </select>
+        </div>
+        <button id="variant-btn">Начать тест</button>
+    </div>
+
+    <div id="test-container" style="display: none;">
+        <div class="container">
+            <div class="timer" id="timer">Времени осталось: 60 сек</div>
+            <div id="question-container"></div>
+            <div class="navigation">
+                <button class="nav-btn" id="prev-btn" disabled>Назад</button>
+                <button class="nav-btn" id="next-btn">Далее</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="result-screen" style="display: none;">
+        <h2>Результаты теста</h2>
+        <div class="result-chart">
+            <svg width="250" height="250" viewBox="0 0 250 250">
+                <circle class="chart-circle chart-bg" cx="125" cy="125" r="100"></circle>
+                <circle class="chart-circle chart-fill" cx="125" cy="125" r="100" stroke-dasharray="0 628"></circle>
+            </svg>
+            <div class="chart-text" id="score-text">0%</div>
+        </div>
+        <div class="result-info" id="result-info">
+            <!-- Results will be inserted here -->
+        </div>
+        <button id="report-btn" class="report-btn">Отправить отчёт преподавателю</button>
+        <button id="restart-btn">Пройти заново</button>
+    </div>
+
+    <script>
+        // Utility function to shuffle array
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Test data for both variants
+    
+            const testVariants = {
+  1: [
+    // === 9.2.1.4 (графики) ===
+    {
+      question: "9.2.1.4 - По графику зависимости скорости от времени (прямая через начало координат под углом 45°) определите ускорение.",
+      options: ["1 м/с²", "2 м/с²", "5 м/с²", "10 м/с²"],
+      correct: 0
+    },
+    {
+      question: "9.2.1.4 - На графике зависимости перемещения от времени изображена парабола. Что это означает?",
+      options: ["Равномерное движение", "Равноускоренное движение", "Покой", "Равнозамедленное движение"],
+      correct: 1
+    },
+    {
+      question: "9.2.1.4 - Если график скорости от времени – горизонтальная линия, то ускорение...",
+      options: ["Положительное", "Отрицательное", "Равно нулю", "Равно перемещению"],
+      correct: 2
+    },
+    {
+      question: "9.2.1.4 - Если график ускорения от времени — горизонтальная линия выше оси t, то движение...",
+      options: ["Равномерное", "Равноускоренное", "Равнозамедленное", "Неопределённое"],
+      correct: 1
+    },
+    {
+      question: "9.2.1.4 - Что можно определить по графику зависимости перемещения от времени?",
+      options: ["Скорость и ускорение", "Только ускорение", "Только перемещение", "Массу тела"],
+      correct: 0
+    },
+
+    // === 9.2.1.5 и 9.2.1.6 ===
+    {
+      question: "9.2.1.5 - Тело движется равноускоренно с a = 2 м/с², v₀ = 0. Какова скорость через 5 с?",
+      options: ["5 м/с", "10 м/с", "15 м/с", "20 м/с"],
+      correct: 1
+    },
+    {
+      question: "9.2.1.6 - Уравнение движения: x = 2 + 4t + t². Чему равно ускорение?",
+      options: ["1 м/с²", "2 м/с²", "4 м/с²", "8 м/с²"],
+      correct: 1
+    },
+    {
+      question: "9.2.1.6 - Уравнение скорости: v = v₀ + at. Если v₀ = 5 м/с, a = 3 м/с², t = 4 c, то v = ?",
+      options: ["12 м/с", "15 м/с", "17 м/с", "20 м/с"],
+      correct: 2
+    },
+    {
+      question: "9.2.1.5 - Автомобиль начал движение с места и через 10 с достиг 36 км/ч. Чему равно ускорение?",
+      options: ["0.5 м/с²", "1 м/с²", "2 м/с²", "3 м/с²"],
+      correct: 1
+    },
+    {
+      question: "9.2.1.6 - Перемещение за время t при равноускоренном движении определяется формулой...",
+      options: ["S = vt", "S = v₀t + at²/2", "S = at", "S = v² / 2a"],
+      correct: 1
+    }
+  ],
+
+  2: [
+    // === 9.2.1.4 (графики) ===
+    {
+      question: "9.2.1.4 - По графику скорости видно, что скорость уменьшается равномерно. Какой знак имеет ускорение?",
+      options: ["Положительный", "Отрицательный", "Нулевой", "Неопределённый"],
+      correct: 1
+    },
+    {
+      question: "9.2.1.4 - Если график перемещения от времени – прямая линия, то движение...",
+      options: ["Равноускоренное", "Равномерное", "С переменным ускорением", "Равнозамедленное"],
+      correct: 1
+    },
+    {
+      question: "9.2.1.4 - Площадь под графиком скорости от времени показывает...",
+      options: ["Скорость", "Ускорение", "Перемещение", "Массу"],
+      correct: 2
+    },
+    {
+      question: "9.2.1.4 - Если график ускорения совпадает с осью t, то движение...",
+      options: ["Равноускоренное", "Равномерное", "Равнозамедленное", "Колебательное"],
+      correct: 1
+    },
+    {
+      question: "9.2.1.4 - По графику перемещения можно определить...",
+      options: ["Только ускорение", "Скорость как производную от перемещения", "Массу", "Путь только за 1 секунду"],
+      correct: 1
+    },
+
+    // === 9.2.1.5 и 9.2.1.6 ===
+    {
+      question: "9.2.1.5 - Тело движется равноускоренно с a = 4 м/с². v₀ = 2 м/с. Какова скорость через 3 с?",
+      options: ["10 м/с", "12 м/с", "14 м/с", "20 м/с"],
+      correct: 2
+    },
+    {
+      question: "9.2.1.6 - Уравнение движения: x = 5 + 3t + 2t². Определите начальную скорость.",
+      options: ["0 м/с", "2 м/с", "3 м/с", "5 м/с"],
+      correct: 2
+    },
+    {
+      question: "9.2.1.5 - Найдите v через 6 с, если v₀ = 0, a = 2 м/с².",
+      options: ["6 м/с", "8 м/с", "10 м/с", "12 м/с"],
+      correct: 3
+    },
+    {
+      question: "9.2.1.6 - Если x = 10 + 6t – t², чему равно ускорение?",
+      options: ["1 м/с²", "2 м/с²", "-2 м/с²", "-1 м/с²"],
+      correct: 2
+    },
+    {
+      question: "9.2.1.5 - Какое уравнение выражает зависимость скорости от времени при равноускоренном движении?",
+      options: ["v = v₀ + at", "v = v₀t + at²/2", "v = S/t", "v = 2aS"],
+      correct: 0
+    }
+  ]
+};
+
+
+        // DOM elements
+        const startScreen = document.getElementById('start-screen');
+        const disclaimerScreen = document.getElementById('disclaimer-screen');
+        const variantScreen = document.getElementById('variant-screen');
+        const testContainer = document.getElementById('test-container');
+        const resultScreen = document.getElementById('result-screen');
+        const questionContainer = document.getElementById('question-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const scoreText = document.getElementById('score-text');
+        const resultInfo = document.getElementById('result-info');
+        const warningOverlay = document.getElementById('warning-overlay');
+        const timerElement = document.getElementById('timer');
+        const reportBtn = document.getElementById('report-btn');
+
+        // User data
+        let userData = {
+            name: '',
+            class: '',
+            variant: '',
+            answers: [],
+            originalCorrectAnswers: [], // для хранения маппинга после shuffle
+            currentQuestion: 0,
+            testCompleted: false,
+            focusLostCount: 0,
+            awayTimer: null,
+            awayStartTime: null,
+            questionStartTime: null,
+            timePerQuestion: 60, // секунд на вопрос
+            questionTimer: null,
+            log: []
+        };
+
+        // Request fullscreen
+        function requestFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) { /* Safari */
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) { /* IE11 */
+                elem.msRequestFullscreen();
+            }
+        }
+
+        // Show warning overlay
+        function showWarning(message) {
+            const warningContent = warningOverlay.querySelector('.warning-content');
+            if (message) warningContent.innerHTML = message;
+            warningOverlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                warningOverlay.style.display = 'none';
+            }, 5000);
+        }
+
+        // Force submit test
+        function forceSubmitTest(reason) {
+            if (userData.testCompleted) return;
+            
+            userData.testCompleted = true;
+            userData.log.push({
+                event: "FORCE_SUBMIT",
+                reason: reason,
+                timestamp: Date.now()
+            });
+            
+            if (userData.questionTimer) {
+                clearInterval(userData.questionTimer);
+            }
+            
+            showResults();
+        }
+
+        // Start question timer
+        function startQuestionTimer() {
+            if (userData.questionTimer) {
+                clearInterval(userData.questionTimer);
+            }
+            
+            userData.questionStartTime = Date.now();
+            let timeLeft = userData.timePerQuestion;
+            timerElement.textContent = `Времени осталось: ${timeLeft} сек`;
+            
+            userData.questionTimer = setInterval(() => {
+                timeLeft = userData.timePerQuestion - Math.floor((Date.now() - userData.questionStartTime) / 1000);
+                
+                if (timeLeft <= 10) {
+                    timerElement.style.color = '#e53e3e';
+                    timerElement.style.fontSize = '26px';
+                    timerElement.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        timerElement.style.transform = 'scale(1)';
+                    }, 100);
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(userData.questionTimer);
+                    userData.log.push({
+                        event: "TIMEOUT",
+                        question: userData.currentQuestion,
+                        timestamp: Date.now()
+                    });
+                    
+                    if (userData.currentQuestion < testVariants[userData.variant].length - 1) {
+                        userData.currentQuestion++;
+                        showQuestion(userData.currentQuestion);
+                    } else {
+                        userData.testCompleted = true;
+                        showResults();
+                    }
+                    return;
+                }
+                
+                timerElement.textContent = `Времени осталось: ${timeLeft} сек`;
+            }, 1000);
+        }
+
+        // Generate report for teacher
+        function generateReport() {
+            const totalQuestions = testVariants[userData.variant].length;
+            let correctAnswers = 0;
+            
+            for (let i = 0; i < totalQuestions; i++) {
+                if (userData.answers[i] !== null) {
+                    const selectedOriginalIndex = userData.originalCorrectAnswers[i][userData.answers[i]];
+                    if (selectedOriginalIndex === testVariants[userData.variant][i].correct) {
+                        correctAnswers++;
+                    }
+                }
+            }
+            
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            const suspiciousActivity = userData.focusLostCount >= 2 ? "ДА (зафиксировано переключение вкладок)" : "нет";
+            
+            let report = `
+ОТЧЁТ О ПРОХОЖДЕНИИ ТЕСТА
+
+ФИ: ${userData.name}
+Класс: ${userData.class}
+Вариант: ${userData.variant}
+Дата и время начала: ${new Date(userData.log.find(l => l.event === "TEST_STARTED")?.timestamp || Date.now()).toLocaleString()}
+Дата и время завершения: ${new Date().toLocaleString()}
+
+РЕЗУЛЬТАТЫ:
+Правильных ответов: ${correctAnswers} из ${totalQuestions}
+Процент выполнения: ${percentage}%
+Подозрительная активность: ${suspiciousActivity}
+
+ДЕТАЛИЗАЦИЯ ОТВЕТОВ:
+`;
+
+            for (let i = 0; i < totalQuestions; i++) {
+                const question = testVariants[userData.variant][i];
+                const answerIndex = userData.answers[i];
+                let answerStatus = "не отвечено";
+                let selectedText = "—";
+                
+                if (answerIndex !== null) {
+                    const originalIndex = userData.originalCorrectAnswers[i][answerIndex];
+                    selectedText = question.options[originalIndex];
+                    if (originalIndex === question.correct) {
+                        answerStatus = "правильно";
+                    } else {
+                        answerStatus = "неправильно";
+                    }
+                }
+                
+                report += `
+Вопрос ${i + 1}: ${question.question.substring(0, 80)}...
+Выбрано: ${selectedText}
+Статус: ${answerStatus}
+`;
+            }
+
+            report += `\n\nЛОГ СИСТЕМНЫХ СОБЫТИЙ:\n`;
+            userData.log.forEach((entry, idx) => {
+                const time = new Date(entry.timestamp).toLocaleTimeString();
+                let line = `[${time}] ${entry.event}`;
+                if (entry.question !== undefined) line += ` (вопрос ${entry.question + 1})`;
+                if (entry.reason) line += ` - ${entry.reason}`;
+                if (entry.awayDuration) line += ` - отсутствовал ${entry.awayDuration} мс`;
+                report += `\n${line}`;
+            });
+
+            report += `\n\nСформировано автоматически. Пожалуйста, отправьте этот отчёт преподавателю.`;
+
+            return report;
+        }
+
+        // Copy report to clipboard
+        function copyReportToClipboard() {
+            const report = generateReport();
+            navigator.clipboard.writeText(report).then(() => {
+                alert('✅ Отчёт скопирован в буфер обмена!\n\nВставьте его в WhatsApp, Telegram, почту или любую другую платформу для отправки преподавателю.');
+            }).catch(err => {
+                console.error('Ошибка копирования:', err);
+                alert('Не удалось скопировать отчёт. Пожалуйста, выделите и скопируйте его вручную.');
+                prompt('Скопируйте этот отчёт вручную:', report);
+            });
+        }
+
+        // Event listeners
+        document.getElementById('start-btn').addEventListener('click', function() {
+            const name = document.getElementById('name').value.trim();
+            const className = document.getElementById('class').value;
+            
+            if (!name || !className) {
+                alert('Пожалуйста, заполните все поля');
+                return;
+            }
+            
+            userData.name = name;
+            userData.class = className;
+            userData.log.push({
+                event: "START_REGISTRATION",
+                timestamp: Date.now()
+            });
+            
+            startScreen.style.display = 'none';
+            disclaimerScreen.style.display = 'block';
+        });
+
+        document.getElementById('disclaimer-btn').addEventListener('click', function() {
+            userData.log.push({
+                event: "DISCLAIMER_ACCEPTED",
+                timestamp: Date.now()
+            });
+            
+            disclaimerScreen.style.display = 'none';
+            variantScreen.style.display = 'block';
+        });
+
+        document.getElementById('variant-btn').addEventListener('click', function() {
+            const variant = document.getElementById('variant').value;
+            
+            if (!variant) {
+                alert('Пожалуйста, выберите вариант теста');
+                return;
+            }
+            
+            userData.variant = variant;
+            userData.answers = new Array(testVariants[variant].length).fill(null);
+            userData.originalCorrectAnswers = [];
+            userData.currentQuestion = 0;
+            userData.testCompleted = false;
+            userData.focusLostCount = 0;
+            
+            userData.log.push({
+                event: "TEST_STARTED",
+                variant: variant,
+                timestamp: Date.now()
+            });
+            
+            variantScreen.style.display = 'none';
+            testContainer.style.display = 'block';
+            
+            // Запрос полноэкранного режима
+            requestFullscreen();
+            
+            showQuestion(userData.currentQuestion);
+        });
+
+        document.getElementById('restart-btn').addEventListener('click', function() {
+            if (userData.questionTimer) {
+                clearInterval(userData.questionTimer);
+            }
+            
+            resultScreen.style.display = 'none';
+            startScreen.style.display = 'block';
+            document.getElementById('name').value = '';
+            document.getElementById('class').value = '';
+            document.getElementById('variant').value = '';
+            userData = {
+                name: '',
+                class: '',
+                variant: '',
+                answers: [],
+                originalCorrectAnswers: [],
+                currentQuestion: 0,
+                testCompleted: false,
+                focusLostCount: 0,
+                awayTimer: null,
+                awayStartTime: null,
+                questionStartTime: null,
+                timePerQuestion: 60,
+                questionTimer: null,
+                log: []
+            };
+        });
+
+        reportBtn.addEventListener('click', function() {
+            copyReportToClipboard();
+        });
+
+        prevBtn.addEventListener('click', function() {
+            if (userData.currentQuestion > 0) {
+                userData.currentQuestion--;
+                showQuestion(userData.currentQuestion);
+            }
+        });
+
+        nextBtn.addEventListener('click', function() {
+            if (userData.currentQuestion < testVariants[userData.variant].length - 1) {
+                userData.currentQuestion++;
+                showQuestion(userData.currentQuestion);
+            } else {
+                userData.testCompleted = true;
+                userData.log.push({
+                    event: "TEST_COMPLETED",
+                    timestamp: Date.now()
+                });
+                if (userData.questionTimer) {
+                    clearInterval(userData.questionTimer);
+                }
+                showResults();
+            }
+        });
+
+        // Anti-cheat: Detect tab switching
+        window.addEventListener('blur', function() {
+            if (userData.testCompleted) return;
+            
+            userData.focusLostCount++;
+            userData.awayStartTime = Date.now();
+            userData.log.push({
+                event: "BLUR",
+                count: userData.focusLostCount,
+                question: userData.currentQuestion,
+                timestamp: Date.now()
+            });
+            
+            showWarning();
+            
+            // Auto-submit if away for too long
+            userData.awayTimer = setTimeout(() => {
+                forceSubmitTest("AWAY_TOO_LONG");
+            }, 30000); // 30 seconds
+        });
+
+        window.addEventListener('focus', function() {
+            if (userData.testCompleted) return;
+            
+            if (userData.awayTimer) {
+                clearTimeout(userData.awayTimer);
+                const awayDuration = Date.now() - userData.awayStartTime;
+                userData.log.push({
+                    event: "FOCUS",
+                    awayDuration: awayDuration,
+                    timestamp: Date.now()
+                });
+                
+                if (awayDuration > 10000) { // Был вне вкладки более 10 секунд
+                    if (userData.focusLostCount >= 2) {
+                        showWarning(`
+                            ⚠️ ВНИМАНИЕ! <br><br>
+                            Зафиксировано повторное длительное переключение вкладок.<br>
+                            Тест будет завершён при следующем нарушении.
+                        `);
+                    }
+                }
+            }
+        });
+
+        // Prevent closing tab
+        window.addEventListener('beforeunload', function(e) {
+            if (!userData.testCompleted) {
+                e.preventDefault();
+                e.returnValue = 'Вы уверены, что хотите покинуть страницу? Ваш результат не будет сохранён и это будет зафиксировано как нарушение.';
+                userData.log.push({
+                    event: "ATTEMPT_LEAVE",
+                    timestamp: Date.now()
+                });
+            }
+        });
+
+        // Functions
+        function showQuestion(index) {
+            const questionData = testVariants[userData.variant][index];
+            
+            // Shuffle options with mapping
+            let optionsWithIndex = questionData.options.map((option, i) => ({
+                text: option,
+                originalIndex: i
+            }));
+            
+            // Shuffle array
+            shuffle(optionsWithIndex);
+            
+            // Store mapping for answer checking
+            userData.originalCorrectAnswers[index] = optionsWithIndex.map(item => item.originalIndex);
+            
+            let optionsHTML = '';
+            optionsWithIndex.forEach((option, i) => {
+                const isSelected = userData.answers[index] === i;
+                const className = isSelected ? 'option selected' : 'option';
+                optionsHTML += `<div class="${className}" data-index="${i}">${option.text}</div>`;
+            });
+            
+            questionContainer.innerHTML = `
+                <h3>Вопрос ${index + 1} из ${testVariants[userData.variant].length}</h3>
+                <div class="question">${questionData.question}</div>
+                <div class="options">${optionsHTML}</div>
+            `;
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Clear previous selection
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Select current option
+                    this.classList.add('selected');
+                    userData.answers[index] = parseInt(this.getAttribute('data-index'));
+                    
+                    userData.log.push({
+                        event: "ANSWER_SELECTED",
+                        question: index,
+                        option: userData.answers[index],
+                        timestamp: Date.now()
+                    });
+                });
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = index === 0;
+            nextBtn.textContent = index === testVariants[userData.variant].length - 1 ? 'Завершить тест' : 'Далее';
+            
+            // Start timer for this question
+            startQuestionTimer();
+        }
+
+        function showResults() {
+            testContainer.style.display = 'none';
+            resultScreen.style.display = 'block';
+            
+            // Calculate score
+            const totalQuestions = testVariants[userData.variant].length;
+            let correctAnswers = 0;
+            
+            for (let i = 0; i < totalQuestions; i++) {
+                if (userData.answers[i] !== null) {
+                    const selectedOriginalIndex = userData.originalCorrectAnswers[i][userData.answers[i]];
+                    if (selectedOriginalIndex === testVariants[userData.variant][i].correct) {
+                        correctAnswers++;
+                    }
+                }
+            }
+            
+            const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            // Update chart
+            const circle = document.querySelector('.chart-fill');
+            const circumference = 2 * Math.PI * 100; // 100 is the radius
+            const dashArray = (percentage / 100) * circumference;
+            circle.style.strokeDasharray = `${dashArray} ${circumference - dashArray}`;
+            
+            // Update score text
+            scoreText.textContent = `${percentage}%`;
+            
+            // Update result info
+            let suspiciousActivity = userData.focusLostCount >= 2 ? "Да (зафиксировано переключение вкладок)" : "Нет";
+            
+            resultInfo.innerHTML = `
+                <p><strong>ФИ:</strong> ${userData.name}</p>
+                <p><strong>Класс:</strong> ${userData.class}</p>
+                <p><strong>Вариант:</strong> ${userData.variant}</p>
+                <p><strong>Правильных ответов:</strong> ${correctAnswers} из ${totalQuestions}</p>
+                <p><strong>Процент выполнения:</strong> ${percentage}%</p>
+                <p><strong>Подозрительная активность:</strong> ${suspiciousActivity}</p>
+                <p><em>Нажмите кнопку ниже, чтобы отправить отчёт преподавателю</em></p>
+            `;
+            
+            // Log completion
+            userData.log.push({
+                event: "RESULTS_SHOWN",
+                score: percentage,
+                correct: correctAnswers,
+                total: totalQuestions,
+                suspicious: userData.focusLostCount >= 2,
+                timestamp: Date.now()
+            });
+        }
+    </script>
+</body>
+</html>
